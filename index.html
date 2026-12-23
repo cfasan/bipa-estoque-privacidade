@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Política de Privacidade — Bipa Estoque</title>
+  <title>Bipa Estoque — Documentação</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -20,43 +20,15 @@
       border-radius: 12px;
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
     }
-    .top-bar {
+    .header {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 24px;
-      flex-wrap: wrap;
-      border-bottom: 1px solid #e2e8f0;
-      padding-bottom: 14px;
-    }
-    .nav-links {
-      display: flex;
+      align-items: flex-start;
       gap: 12px;
       flex-wrap: wrap;
+      margin-bottom: 20px;
     }
-    .nav-links a {
-      text-decoration: none;
-      color: #475569;
-      font-size: 0.9rem;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 8px;
-      transition: all 0.15s ease;
-    }
-    .nav-links a:hover {
-      background: #f1f5f9;
-      color: #0f766e;
-    }
-    .nav-links a.active {
-      background: #ccfbf1;
-      color: #0f766e;
-    }
-    .lang-bar {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .lang-bar { display: flex; gap: 6px; flex-wrap: wrap; }
     .lang-btn {
       border: 1px solid #cbd5e1;
       background: #f8fafc;
@@ -66,22 +38,38 @@
       font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
+    }
+    .lang-btn.active { background: #0f766e; border-color: #0f766e; color: #ffffff; }
+    h1 { color: #0f766e; margin: 0 0 6px; font-size: 1.75rem; }
+    .subtitle { color: #475569; margin: 0 0 24px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .doc-link {
+      display: block;
+      text-decoration: none;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 18px;
+      background: #f8fafc;
       transition: all 0.15s ease;
     }
-    .lang-btn:hover {
+    .doc-link:hover {
       border-color: #0f766e;
-      color: #0f766e;
+      background: #f0fdfa;
+      transform: translateY(-1px);
     }
-    .lang-btn.active {
-      background: #0f766e;
-      border-color: #0f766e;
-      color: #ffffff;
+    .doc-title { color: #0f172a; font-weight: 700; font-size: 1.05rem; margin: 0 0 6px; }
+    .doc-desc { color: #475569; font-size: 0.9rem; margin: 0; }
+    .footer {
+      border-top: 1px solid #e2e8f0;
+      padding-top: 16px;
+      color: #64748b;
+      font-size: 0.9rem;
     }
-    h1 { color: #0f766e; margin-top: 0; font-size: 1.65rem; }
-    h2 { color: #0f172a; margin-top: 24px; font-size: 1.15rem; }
-    .meta { color: #64748b; font-size: 0.9rem; margin-bottom: 24px; }
-    ul { padding-left: 20px; }
-    li { margin-bottom: 8px; }
     .lang-section { display: none; }
     .lang-section.active { display: block; }
     a { color: #0f766e; }
@@ -89,12 +77,11 @@
 </head>
 <body>
   <div class="card">
-    <div class="top-bar">
-      <nav class="nav-links" aria-label="Navegação">
-        <a href="index.html" class="active" data-nav="privacy">Privacidade</a>
-        <a href="termos.html" data-nav="terms">Termos</a>
-        <a href="guia.html" data-nav="guide">Guia</a>
-      </nav>
+    <div class="header">
+      <div>
+        <h1>Bipa Estoque</h1>
+        <p class="subtitle" data-i18n="subtitle">Contagem cega de estoque, leitura de códigos e exportação CSV / XLSX.</p>
+      </div>
       <div class="lang-bar">
         <button type="button" class="lang-btn active" data-lang="pt" onclick="setLang('pt')">🇧🇷 PT</button>
         <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">🇺🇸 EN</button>
@@ -102,112 +89,70 @@
       </div>
     </div>
 
-    <!-- PORTUGUÊS -->
-    <section id="lang-pt" class="lang-section active" lang="pt-BR">
-      <h1>Política de Privacidade — Bipa Estoque</h1>
-      <p class="meta"><strong>Última atualização:</strong> Dezembro de 2026</p>
+    <div class="grid">
+      <a class="doc-link" href="privacidade.html">
+        <p class="doc-title" data-i18n="privTitle">Política de Privacidade</p>
+        <p class="doc-desc" data-i18n="privDesc">Armazenamento local, câmera, anúncios e compras na Play Store.</p>
+      </a>
+      <a class="doc-link" href="termos.html">
+        <p class="doc-title" data-i18n="termsTitle">Termos de Uso</p>
+        <p class="doc-desc" data-i18n="termsDesc">Regras de uso, backups, versão gratuita, Premium e reembolsos.</p>
+      </a>
+      <a class="doc-link" href="guia.html">
+        <p class="doc-title" data-i18n="guideTitle">Guia de Uso</p>
+        <p class="doc-desc" data-i18n="guideDesc">Importação CSV, campos extras e exportação CSV / XLSX.</p>
+      </a>
+    </div>
 
-      <p>Esta Política de Privacidade descreve como o aplicativo <strong>Bipa Estoque</strong> (<code>com.cfasan.bipaestoque</code>), desenvolvido por <strong>CFASAN.DEV</strong> (Claudio Favoreto dos Santos), trata as informações no seu dispositivo.</p>
-
-      <h2>1. Armazenamento local e ausência de servidores próprios</h2>
-      <p>Todos os dados criados ou geridos no aplicativo — incluindo base de produtos, itens contados, quantidades, localizações, campos personalizados e preferências (como idioma, tema, modo de leitura ou identificação de rodada/contador) — são guardados <strong>localmente no dispositivo</strong> através de um banco de dados local (SQLite). O desenvolvedor não mantém servidores próprios para recolher, armazenar, sincronizar ou vender os dados do seu inventário.</p>
-
-      <h2>2. Permissões e arquivos no dispositivo</h2>
-      <ul>
-        <li><strong>Câmera:</strong> utilizada apenas quando você abre o leitor para escanear códigos de barras ou QR codes. A leitura ocorre no dispositivo para identificar o código e não envia imagens da câmera a servidores externos do aplicativo.</li>
-        <li><strong>Arquivos e compartilhamento:</strong> quando você importa arquivos (<code>.csv</code> / <code>.txt</code>) ou exporta contagens (<code>CSV</code> ou <code>XLSX</code>), o aplicativo acessa apenas os arquivos e pastas que você selecionar ou salvar no aparelho. Ao utilizar o compartilhamento, os arquivos e resumos gerados são entregues ao aplicativo de destino escolhido por você (como e-mail ou mensageiros).</li>
-      </ul>
-
-      <h2>3. Publicidade (Google AdMob)</h2>
-      <p>A versão gratuita do <strong>Bipa Estoque</strong> pode exibir anúncios fornecidos pelo <strong>Google AdMob</strong>. O SDK do Google pode coletar e processar identificadores de dispositivo (como o ID de publicidade do Android), informações aproximadas de diagnóstico e interações com anúncios para exibição, limitação de frequência e prevenção de fraudes, de acordo com a <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Política de Privacidade do Google</a>. Os dados do seu estoque e das suas contagens nunca são compartilhados com redes de anúncios. Ao adquirir a versão <strong>Premium</strong>, os anúncios são removidos.</p>
-
-      <h2>4. Compras no aplicativo (versão Premium)</h2>
-      <p>O <strong>Bipa Estoque</strong> é gratuito para instalar e oferece recursos opcionais da versão <strong>Premium</strong> (compra única pela loja). As transações financeiras e informações de pagamento são geridas exclusivamente pela plataforma da loja de aplicativos (Google Play), de acordo com os respectivos termos e políticas de privacidade do Google.</p>
-
-      <h2>5. Alterações nesta política</h2>
-      <p>Esta Política de Privacidade pode ser atualizada periodicamente para refletir melhorias no aplicativo ou requisitos legais e da loja. A data da última atualização no topo indicará sempre a versão mais recente.</p>
-
-      <h2>6. Contato</h2>
-      <p>Para dúvidas, sugestões ou pedidos de suporte relacionados ao <strong>Bipa Estoque</strong> ou a esta política, entre em contato pelo e-mail: <a href="mailto:cfasan.dev@gmail.com">cfasan.dev@gmail.com</a>.</p>
-    </section>
-
-    <!-- ENGLISH -->
-    <section id="lang-en" class="lang-section" lang="en">
-      <h1>Privacy Policy — Bipa Estoque</h1>
-      <p class="meta"><strong>Last updated:</strong> December 2026</p>
-
-      <p>This Privacy Policy describes how the <strong>Bipa Estoque</strong> application (<code>com.cfasan.bipaestoque</code>), developed by <strong>CFASAN.DEV</strong> (Claudio Favoreto dos Santos), handles information on your device.</p>
-
-      <h2>1. Local storage and no proprietary servers</h2>
-      <p>All data created or managed within the app — including your product catalog, counted items, quantities, locations, custom fields, and preferences (such as language, theme, scan mode, or count round/counter identification) — is stored <strong>locally on your device</strong> using a local database (SQLite). The developer does not operate proprietary servers to collect, store, synchronize, or sell your inventory data.</p>
-
-      <h2>2. Device permissions and files</h2>
-      <ul>
-        <li><strong>Camera:</strong> used solely when you open the scanner to read barcodes or QR codes. Scanning is processed on your device to identify the code, and camera images are never sent to external app servers.</li>
-        <li><strong>Files and sharing:</strong> when you import files (<code>.csv</code> / <code>.txt</code>) or export counts (<code>CSV</code> or <code>XLSX</code>), the app only accesses the files and folders you explicitly select or save on your device. When sharing, the generated files and summaries are passed directly to the destination app you choose (such as email or messaging apps).</li>
-      </ul>
-
-      <h2>3. Advertising (Google AdMob)</h2>
-      <p>The free version of <strong>Bipa Estoque</strong> may display ads served by <strong>Google AdMob</strong>. Google's SDK may collect and process device identifiers (such as the Android Advertising ID), basic diagnostic data, and ad interactions for ad delivery, frequency capping, and fraud prevention, in accordance with <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a>. Your inventory catalog and count records are never shared with ad networks. Upgrading to the <strong>Premium</strong> version removes ads.</p>
-
-      <h2>4. In-app purchases (Premium version)</h2>
-      <p><strong>Bipa Estoque</strong> is free to install and offers optional <strong>Premium</strong> features (one-time purchase through the store). Financial transactions and billing information are processed exclusively by the app store platform (Google Play), subject to Google's terms and privacy policies.</p>
-
-      <h2>5. Changes to this policy</h2>
-      <p>This Privacy Policy may be updated periodically to reflect app improvements or legal and store requirements. The "Last updated" date at the top will always reflect the latest version.</p>
-
-      <h2>6. Contact</h2>
-      <p>For questions, suggestions, or support requests regarding <strong>Bipa Estoque</strong> or this policy, please contact: <a href="mailto:cfasan.dev@gmail.com">cfasan.dev@gmail.com</a>.</p>
-    </section>
-
-    <!-- ESPAÑOL -->
-    <section id="lang-es" class="lang-section" lang="es">
-      <h1>Política de Privacidad — Bipa Estoque</h1>
-      <p class="meta"><strong>Última actualización:</strong> Diciembre de 2026</p>
-
-      <p>Esta Política de Privacidad describe cómo la aplicación <strong>Bipa Estoque</strong> (<code>com.cfasan.bipaestoque</code>), desarrollada por <strong>CFASAN.DEV</strong> (Claudio Favoreto dos Santos), trata la información en su dispositivo.</p>
-
-      <h2>1. Almacenamiento local y ausencia de servidores propios</h2>
-      <p>Todos los datos creados o gestionados en la aplicación — incluyendo la base de productos, artículos contados, cantidades, ubicaciones, campos personalizados y preferencias (como idioma, tema, modo de lectura o identificación de ronda/contador) — se guardan <strong>localmente en el dispositivo</strong> mediante una base de datos local (SQLite). El desarrollador no mantiene servidores propios para recopilar, almacenar, sincronizar ni vender los datos de su inventario.</p>
-
-      <h2>2. Permisos y archivos en el dispositivo</h2>
-      <ul>
-        <li><strong>Cámara:</strong> se utiliza únicamente cuando abre el escáner para leer códigos de barras o códigos QR. La lectura se realiza en el dispositivo para identificar el código y no envía imágenes de la cámara a servidores externos de la aplicación.</li>
-        <li><strong>Archivos y uso compartido:</strong> cuando importa archivos (<code>.csv</code> / <code>.txt</code>) o exporta conteos (<code>CSV</code> o <code>XLSX</code>), la aplicación accede únicamente a los archivos y carpetas que usted seleccione o guarde en el dispositivo. Al compartir, los archivos y resúmenes generados se entregan a la aplicación de destino que usted elija (como correo electrónico o mensajería).</li>
-      </ul>
-
-      <h2>3. Publicidad (Google AdMob)</h2>
-      <p>La versión gratuita de <strong>Bipa Estoque</strong> puede mostrar anuncios proporcionados por <strong>Google AdMob</strong>. El SDK de Google puede recopilar y procesar identificadores del dispositivo (como el ID de publicidad de Android), datos básicos de diagnóstico e interacciones con anuncios para la entrega, limitación de frecuencia y prevención de fraude, conforme a la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Política de Privacidad de Google</a>. Sus datos de inventario y conteo nunca se comparten con redes publicitarias. Al adquirir la versión <strong>Premium</strong>, los anuncios se eliminan.</p>
-
-      <h2>4. Compras dentro de la aplicación (versión Premium)</h2>
-      <p><strong>Bipa Estoque</strong> es gratuita para instalar y ofrece funciones opcionales de la versión <strong>Premium</strong> (compra única en la tienda). Las transacciones financieras y los datos de facturación son gestionados exclusivamente por la plataforma de la tienda de aplicaciones (Google Play), sujetos a los términos y políticas de privacidad de Google.</p>
-
-      <h2>5. Cambios en esta política</h2>
-      <p>Esta Política de Privacidad puede actualizarse periódicamente para reflejar mejoras en la aplicación o requisitos legales y de la tienda. La fecha de última actualización en la parte superior indicará siempre la versión más reciente.</p>
-
-      <h2>6. Contacto</h2>
-      <p>Para dudas, sugerencias o solicitudes de soporte relacionadas con <strong>Bipa Estoque</strong> o esta política, contáctenos por correo electrónico: <a href="mailto:cfasan.dev@gmail.com">cfasan.dev@gmail.com</a>.</p>
-    </section>
+    <div class="footer">
+      <span data-i18n="contact">Contato e suporte:</span>
+      <a href="mailto:cfasan.dev@gmail.com">cfasan.dev@gmail.com</a>
+    </div>
   </div>
 
   <script>
-    const navLabels = {
-      pt: { privacy: 'Privacidade', terms: 'Termos', guide: 'Guia' },
-      en: { privacy: 'Privacy', terms: 'Terms', guide: 'Guide' },
-      es: { privacy: 'Privacidad', terms: 'Términos', guide: 'Guía' }
+    const copy = {
+      pt: {
+        subtitle: 'Contagem cega de estoque, leitura de códigos e exportação CSV / XLSX.',
+        privTitle: 'Política de Privacidade',
+        privDesc: 'Armazenamento local, câmera, anúncios e compras na Play Store.',
+        termsTitle: 'Termos de Uso',
+        termsDesc: 'Regras de uso, backups, versão gratuita, Premium e reembolsos.',
+        guideTitle: 'Guia de Uso',
+        guideDesc: 'Importação CSV, campos extras e exportação CSV / XLSX.',
+        contact: 'Contato e suporte:'
+      },
+      en: {
+        subtitle: 'Blind inventory counting, barcode scanning, and CSV / XLSX export.',
+        privTitle: 'Privacy Policy',
+        privDesc: 'Local storage, camera, ads, and Google Play purchases.',
+        termsTitle: 'Terms of Use',
+        termsDesc: 'Usage terms, backups, free tier, Premium, and refunds.',
+        guideTitle: 'User Guide',
+        guideDesc: 'CSV import, custom fields, and CSV / XLSX export.',
+        contact: 'Contact & support:'
+      },
+      es: {
+        subtitle: 'Conteo ciego de inventario, lectura de códigos y exportación CSV / XLSX.',
+        privTitle: 'Política de Privacidad',
+        privDesc: 'Almacenamiento local, cámara, anuncios y compras en Google Play.',
+        termsTitle: 'Términos de Uso',
+        termsDesc: 'Reglas de uso, copias de seguridad, versión gratuita, Premium y reembolsos.',
+        guideTitle: 'Guía de Uso',
+        guideDesc: 'Importación CSV, campos extra y exportación CSV / XLSX.',
+        contact: 'Contacto y soporte:'
+      }
     };
 
     function setLang(lang) {
-      document.querySelectorAll('.lang-section').forEach(el => el.classList.remove('active'));
-      document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
-      const target = document.getElementById('lang-' + lang) || document.getElementById('lang-pt');
-      const activeBtn = document.querySelector('.lang-btn[data-lang="' + lang + '"]');
-      target.classList.add('active');
-      if (activeBtn) activeBtn.classList.add('active');
-      const labels = navLabels[lang] || navLabels.pt;
-      document.querySelectorAll('[data-nav]').forEach(a => {
-        a.textContent = labels[a.getAttribute('data-nav')];
+      const dict = copy[lang] || copy.pt;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
       });
+      document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+      const activeBtn = document.querySelector('.lang-btn[data-lang="' + lang + '"]');
+      if (activeBtn) activeBtn.classList.add('active');
       document.documentElement.lang = lang === 'en' ? 'en' : lang === 'es' ? 'es' : 'pt-BR';
     }
 
